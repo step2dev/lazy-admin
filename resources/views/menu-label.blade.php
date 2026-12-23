@@ -6,17 +6,6 @@
     @elseif(filled($icon))
         <i class="{{ $icon }}"></i>
     @endif
-
-    @if($badge !== null)
-        <x-lazy-badge
-            accent
-            class="transition-all duration-200"
-            x-bind:class="sidebarCompact
-                ? 'badge-xs absolute -right-3 -top-2 px-1'
-                : 'hidden'"
-            :label="$badge"
-        />
-    @endif
 </span>
 
 <span
@@ -30,9 +19,8 @@
 @if($badge !== null)
     <x-lazy-badge
         accent
-        class="ml-auto"
-        x-show="! sidebarCompact"
-        x-transition.opacity
+        class="shrink-0"
+        x-bind:class="sidebarCompact ? 'badge-xs absolute right-0 top-0 px-1' : 'ml-auto'"
         :label="$badge"
     />
 @endif
