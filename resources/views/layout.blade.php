@@ -22,22 +22,31 @@
 >
     <div
         x-data="{
-            sidebarCompact: localStorage.getItem('lazy-admin-sidebar-compact') === '1',
+            desktopCompact: localStorage.getItem('lazy-admin-sidebar-compact') === '1',
             mobileSidebarOpen: false,
+            desktop: window.matchMedia('(min-width: 48rem)').matches,
+            get sidebarCompact() {
+                return this.desktop && this.desktopCompact;
+            },
+            syncViewport() {
+                this.desktop = window.matchMedia('(min-width: 48rem)').matches;
+                if (this.desktop) this.closeMobileSidebar();
+            },
             toggleSidebar() {
-                if (window.matchMedia('(max-width: 767px)').matches) {
+                if (! this.desktop) {
                     this.mobileSidebarOpen = ! this.mobileSidebarOpen;
 
                     return;
                 }
 
-                this.sidebarCompact = ! this.sidebarCompact;
-                localStorage.setItem('lazy-admin-sidebar-compact', this.sidebarCompact ? '1' : '0');
+                this.desktopCompact = ! this.desktopCompact;
+                localStorage.setItem('lazy-admin-sidebar-compact', this.desktopCompact ? '1' : '0');
             },
             closeMobileSidebar() {
                 this.mobileSidebarOpen = false;
             }
         }"
+        @resize.window="syncViewport()"
         @lazy-sidebar-toggle.window="toggleSidebar()"
         class="contents"
         data-lazy-admin-shell
