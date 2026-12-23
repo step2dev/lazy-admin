@@ -56,12 +56,7 @@ it('uses the actual admin layout for authenticated missing pages', function (): 
     $user = new class extends User {};
     $user->id = 123;
     $this->be($user);
-
-    expect(view('lazy::errors.404', [
-        'status' => 404,
-        'useAdminLayout' => true,
-        'homeUrl' => url('/admin'),
-    ])->render())->toContain('data-lazy-admin-shell');
+    $this->withoutVite();
 
     $response = (new AdminErrorPages)(new HttpException(404), Request::create('/admin/missing'));
 
@@ -107,6 +102,13 @@ it('renders the individual 404 view directly with the real admin shell', functio
     $user = new class extends User {};
     $user->id = 456;
     $this->be($user);
+    $this->withoutVite();
+
+    expect(view('lazy::errors.404', [
+        'status' => 404,
+        'useAdminLayout' => true,
+        'homeUrl' => url('/admin'),
+    ])->render())->toContain('data-lazy-admin-shell');
 
     $response = (new AdminErrorPages)(new HttpException(404), Request::create('/admin/missing'));
 
