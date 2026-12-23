@@ -205,6 +205,7 @@ class LazyAdminServiceProvider extends PackageServiceProvider
 
     public function packageBooted(): void
     {
+        /** @var ExceptionHandler $handler */
         $handler = $this->app->make(ExceptionHandler::class);
 
         if (method_exists($handler, 'renderable')) {
