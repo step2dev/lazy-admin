@@ -1,4 +1,4 @@
-<header class="navbar sticky top-0 z-40 min-h-16 border-b border-base-300 bg-base-200 px-0 shadow-sm">
+<header class="navbar sticky top-0 z-40 max-md:z-[60] min-h-16 border-b border-base-300 bg-base-200 px-0 shadow-sm">
     <div class="flex flex-auto items-center justify-start px-4">
         <a href="{{ $dashboardUrl }}" class="flex items-center space-x-2" aria-label="{{ config('app.name') }}">
             @if($logoUrl)
@@ -29,7 +29,9 @@
             ghost
             circle
             class="ml-2 md:hidden"
-            aria-label="{{ __('Open navigation') }}"
+            aria-label="{{ __('Toggle sidebar') }}"
+            aria-controls="lazy-admin-sidebar"
+            x-bind:aria-expanded="mobileSidebarOpen.toString()"
             @click="$dispatch('lazy-sidebar-toggle')"
         >
             <svg class="h-6 w-6" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">

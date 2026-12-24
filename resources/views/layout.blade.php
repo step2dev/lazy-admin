@@ -47,6 +47,8 @@
             }
         }"
         @resize.window="syncViewport()"
+        x-on:livewire:navigating.window="closeMobileSidebar()"
+        @pageshow.window="closeMobileSidebar()"
         @lazy-sidebar-toggle.window="toggleSidebar()"
         class="contents"
         data-lazy-admin-shell
@@ -68,17 +70,26 @@
             x-cloak
             x-show="mobileSidebarOpen"
             x-transition.opacity
-            class="fixed inset-0 z-40 bg-black/40 backdrop-blur-[1px] md:hidden"
+            class="fixed inset-x-0 bottom-0 top-[var(--lazy-admin-header-height)] z-40 bg-black/40 backdrop-blur-[1px] md:hidden"
             aria-hidden="true"
             @click="closeMobileSidebar()"
         ></div>
         <aside
-            class="sidebar-menu fixed inset-y-0 left-0 z-50 w-[min(20rem,85vw)] overflow-y-auto border-r border-base-300 bg-base-200 py-3 shadow-2xl transition-transform duration-200 md:sticky md:top-16 md:z-auto md:h-[calc(100vh-4rem)] md:w-auto md:shrink-0 md:translate-x-0 md:overflow-y-auto md:border-b-0 md:border-r md:shadow-none"
-            :class="[mobileSidebarOpen ? 'translate-x-0' : '-translate-x-full', sidebarCompact ? 'md:w-20' : 'md:w-64']"
+            id="lazy-admin-sidebar"
+            x-cloak
+            x-show="desktop || mobileSidebarOpen"
+            class="sidebar-menu fixed bottom-0 left-0 top-[var(--lazy-admin-header-height)] z-50 w-[min(20rem,85vw)] overflow-y-auto overscroll-contain border-r border-base-300 bg-base-200 py-3 shadow-2xl md:sticky md:top-16 md:bottom-auto md:z-auto md:h-[calc(100vh-4rem)] md:w-auto md:shrink-0 md:overflow-y-auto md:border-b-0 md:border-r md:shadow-none"
+            :class="sidebarCompact ? 'md:w-20' : 'md:w-64'"
             aria-label="Sidebar"
-            :aria-expanded="(mobileSidebarOpen || ! sidebarCompact).toString()"
             @keydown.escape.window="closeMobileSidebar()"
-            @click="if ($event.target.closest('a')) closeMobileSidebar()">
+            @click.capture="$event.target.closest('a[href]') && closeMobileSidebar()">
+            <div class="sticky top-0 z-10 flex justify-end border-b border-base-300 bg-base-200 px-3 pb-2 md:hidden">
+                <x-lazy-btn type="button" ghost circle aria-label="{{ __('Close navigation') }}" @click="closeMobileSidebar()">
+                    <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <path stroke-linecap="round" d="m6 6 12 12M18 6 6 18"/>
+                    </svg>
+                </x-lazy-btn>
+            </div>
             @if($menu)
                 {{ $menu }}
             @else
