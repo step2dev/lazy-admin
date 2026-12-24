@@ -23,7 +23,6 @@
     <div
         x-data="{
             desktopCompact: localStorage.getItem('lazy-admin-sidebar-compact') === '1',
-            mobileSidebarOpen: false,
             desktop: window.matchMedia('(min-width: 48rem)').matches,
             get sidebarCompact() {
                 return this.desktop && this.desktopCompact;
@@ -34,7 +33,7 @@
             },
             toggleSidebar() {
                 if (! this.desktop) {
-                    this.mobileSidebarOpen = ! this.mobileSidebarOpen;
+                    this.$refs.mobileNavigation?.click();
 
                     return;
                 }
@@ -43,7 +42,7 @@
                 localStorage.setItem('lazy-admin-sidebar-compact', this.desktopCompact ? '1' : '0');
             },
             closeMobileSidebar() {
-                this.mobileSidebarOpen = false;
+                if (this.$refs.mobileNavigation) this.$refs.mobileNavigation.checked = false;
             }
         }"
         @resize.window="syncViewport()"
@@ -58,6 +57,15 @@
             --lazy-admin-content-sticky-offset: calc(var(--lazy-admin-header-height) + var(--lazy-admin-page-heading-height));
         "
     >
+    <input
+        id="lazy-admin-mobile-navigation"
+        x-ref="mobileNavigation"
+        type="checkbox"
+        autocomplete="off"
+        class="peer sr-only md:hidden"
+        aria-label="{{ __('Toggle sidebar') }}"
+        aria-controls="lazy-admin-sidebar"
+    >
     @if($header)
         <header class="navbar bg-base-200">
             {{ $header }}
@@ -65,30 +73,27 @@
     @else
         <x-lazy-header/>
     @endif
-    <div class="content flex min-h-0 flex-1 flex-col md:flex-row">
-        <div
-            x-cloak
-            x-show="mobileSidebarOpen"
-            x-transition.opacity
-            class="fixed inset-x-0 bottom-0 top-[var(--lazy-admin-header-height)] z-40 bg-black/40 backdrop-blur-[1px] md:hidden"
+    <div class="content flex min-h-0 flex-1 flex-col max-md:peer-checked:[&>[data-lazy-admin-backdrop]]:block max-md:peer-checked:[&>[data-lazy-admin-sidebar]]:block md:flex-row">
+        <label
+            for="lazy-admin-mobile-navigation"
+            data-lazy-admin-backdrop
+            class="fixed inset-x-0 bottom-0 top-[var(--lazy-admin-header-height)] z-40 hidden bg-black/40 backdrop-blur-[1px] md:hidden"
             aria-hidden="true"
-            @click="closeMobileSidebar()"
-        ></div>
+        ></label>
         <aside
             id="lazy-admin-sidebar"
-            x-cloak
-            x-show="desktop || mobileSidebarOpen"
-            class="sidebar-menu fixed bottom-0 left-0 top-[var(--lazy-admin-header-height)] z-50 w-[min(20rem,85vw)] overflow-y-auto overscroll-contain border-r border-base-300 bg-base-200 py-3 shadow-2xl md:sticky md:top-16 md:bottom-auto md:z-auto md:h-[calc(100vh-4rem)] md:w-auto md:shrink-0 md:overflow-y-auto md:border-b-0 md:border-r md:shadow-none"
+            data-lazy-admin-sidebar
+            class="sidebar-menu fixed hidden bottom-0 left-0 top-[var(--lazy-admin-header-height)] z-50 w-[min(20rem,85vw)] overflow-y-auto overscroll-contain border-r border-base-300 bg-base-200 py-3 shadow-2xl md:sticky md:top-16 md:bottom-auto md:z-auto md:block md:h-[calc(100vh-4rem)] md:w-auto md:shrink-0 md:overflow-y-auto md:border-b-0 md:border-r md:shadow-none"
             :class="sidebarCompact ? 'md:w-20' : 'md:w-64'"
             aria-label="Sidebar"
             @keydown.escape.window="closeMobileSidebar()"
             @click.capture="$event.target.closest('a[href]') && closeMobileSidebar()">
             <div class="sticky top-0 z-10 flex justify-end border-b border-base-300 bg-base-200 px-3 pb-2 md:hidden">
-                <x-lazy-btn type="button" ghost circle aria-label="{{ __('Close navigation') }}" @click="closeMobileSidebar()">
+                <label for="lazy-admin-mobile-navigation" class="btn btn-ghost btn-circle cursor-pointer" role="button" tabindex="0" aria-label="{{ __('Close navigation') }}" @keydown.enter.prevent="closeMobileSidebar()" @keydown.space.prevent="closeMobileSidebar()">
                     <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                         <path stroke-linecap="round" d="m6 6 12 12M18 6 6 18"/>
                     </svg>
-                </x-lazy-btn>
+                </label>
             </div>
             @if($menu)
                 {{ $menu }}

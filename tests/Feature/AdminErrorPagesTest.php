@@ -62,6 +62,7 @@ it('uses the actual admin layout for authenticated missing pages', function (): 
 
     expect($response?->getStatusCode())->toBe(404)
         ->and($response?->getContent())->toContain('data-lazy-admin-shell')
+        ->and($response?->getContent())->toContain('id="lazy-admin-mobile-navigation"', 'for="lazy-admin-mobile-navigation"', 'data-lazy-admin-mobile-toggle')
         ->and($response?->getContent())->toContain('Back to dashboard');
 });
 

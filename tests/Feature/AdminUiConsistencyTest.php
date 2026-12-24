@@ -110,7 +110,13 @@ it('keeps the mobile sidebar dismissible and out of the page when closed', funct
 
     expect($layout)
         ->toContain('id="lazy-admin-sidebar"')
-        ->toContain('x-show="desktop || mobileSidebarOpen"')
+        ->toContain('id="lazy-admin-mobile-navigation"')
+        ->toContain('type="checkbox"')
+        ->toContain('max-md:peer-checked:[&>[data-lazy-admin-sidebar]]:block')
+        ->toContain('max-md:peer-checked:[&>[data-lazy-admin-backdrop]]:block')
+        ->toContain('aria-controls="lazy-admin-sidebar"')
+        ->toContain('for="lazy-admin-mobile-navigation"')
+        ->not->toContain('x-show="desktop || mobileSidebarOpen"')
         ->toContain('top-[var(--lazy-admin-header-height)]')
         ->toContain('aria-label="{{ __(\'Close navigation\') }}"')
         ->toContain('@click.capture="$event.target.closest(\'a[href]\') && closeMobileSidebar()"')
@@ -121,6 +127,8 @@ it('keeps the mobile sidebar dismissible and out of the page when closed', funct
 
     expect($header)
         ->toContain('max-md:z-[60]')
-        ->toContain('aria-controls="lazy-admin-sidebar"')
-        ->toContain('x-bind:aria-expanded="mobileSidebarOpen.toString()"');
+        ->toContain('for="lazy-admin-mobile-navigation"')
+        ->toContain('data-lazy-admin-mobile-toggle')
+        ->toContain('peer-focus-visible:[&_[data-lazy-admin-mobile-toggle]]:outline-2')
+        ->not->toContain('x-bind:aria-expanded="mobileSidebarOpen.toString()"');
 });

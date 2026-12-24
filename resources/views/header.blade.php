@@ -1,4 +1,4 @@
-<header class="navbar sticky top-0 z-40 max-md:z-[60] min-h-16 border-b border-base-300 bg-base-200 px-0 shadow-sm">
+<header class="navbar sticky top-0 z-40 max-md:z-[60] peer-focus-visible:[&_[data-lazy-admin-mobile-toggle]]:outline-2 min-h-16 border-b border-base-300 bg-base-200 px-0 shadow-sm">
     <div class="flex flex-auto items-center justify-start px-4">
         <a href="{{ $dashboardUrl }}" class="flex items-center space-x-2" aria-label="{{ config('app.name') }}">
             @if($logoUrl)
@@ -24,20 +24,15 @@
             @endif
         </a>
 
-        <x-lazy-btn
-            type="button"
-            ghost
-            circle
-            class="ml-2 md:hidden"
-            aria-label="{{ __('Toggle sidebar') }}"
-            aria-controls="lazy-admin-sidebar"
-            x-bind:aria-expanded="mobileSidebarOpen.toString()"
-            @click="$dispatch('lazy-sidebar-toggle')"
+        <label
+            for="lazy-admin-mobile-navigation"
+            data-lazy-admin-mobile-toggle
+            class="btn btn-ghost btn-circle ml-2 shrink-0 cursor-pointer outline-offset-2 md:hidden"
         >
             <svg class="h-6 w-6" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                 <path d="M4 6h16v2H4V6Zm0 5h16v2H4v-2Zm0 5h16v2H4v-2Z"></path>
             </svg>
-        </x-lazy-btn>
+        </label>
 
         <x-lazy-swap
             controlled
