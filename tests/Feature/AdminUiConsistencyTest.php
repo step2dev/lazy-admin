@@ -102,3 +102,25 @@ it('exposes activity date filters and reset without changing the activity backen
         ->toContain("whereDate('created_at', '>=', \$dateFrom)")
         ->toContain("whereDate('created_at', '<=', \$dateUntil)");
 });
+
+it('keeps the mobile sidebar dismissible and out of the page when closed', function (): void {
+    $root = dirname(__DIR__, 2).'/resources/views';
+    $layout = file_get_contents($root.'/layout.blade.php');
+    $header = file_get_contents($root.'/header.blade.php');
+
+    expect($layout)
+        ->toContain('id="lazy-admin-sidebar"')
+        ->toContain('x-show="desktop || mobileSidebarOpen"')
+        ->toContain('top-[var(--lazy-admin-header-height)]')
+        ->toContain('aria-label="{{ __(\'Close navigation\') }}"')
+        ->toContain('@click.capture="$event.target.closest(\'a[href]\') && closeMobileSidebar()"')
+        ->toContain('@livewire:navigating.window="closeMobileSidebar()"')
+        ->toContain('@pageshow.window="closeMobileSidebar()"')
+        ->toContain('@keydown.escape.window="closeMobileSidebar()"')
+        ->not->toContain('-translate-x-full');
+
+    expect($header)
+        ->toContain('max-md:z-[60]')
+        ->toContain('aria-controls="lazy-admin-sidebar"')
+        ->toContain('x-bind:aria-expanded="mobileSidebarOpen.toString()"');
+});
