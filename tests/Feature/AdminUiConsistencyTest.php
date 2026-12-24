@@ -114,7 +114,7 @@ it('keeps the mobile sidebar dismissible and out of the page when closed', funct
         ->toContain('top-[var(--lazy-admin-header-height)]')
         ->toContain('aria-label="{{ __(\'Close navigation\') }}"')
         ->toContain('@click.capture="$event.target.closest(\'a[href]\') && closeMobileSidebar()"')
-        ->toContain('@livewire:navigating.window="closeMobileSidebar()"')
+        ->toContain('x-on:livewire:navigating.window="closeMobileSidebar()"')
         ->toContain('@pageshow.window="closeMobileSidebar()"')
         ->toContain('@keydown.escape.window="closeMobileSidebar()"')
         ->not->toContain('-translate-x-full');

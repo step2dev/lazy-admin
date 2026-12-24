@@ -47,7 +47,7 @@
             }
         }"
         @resize.window="syncViewport()"
-        @livewire:navigating.window="closeMobileSidebar()"
+        x-on:livewire:navigating.window="closeMobileSidebar()"
         @pageshow.window="closeMobileSidebar()"
         @lazy-sidebar-toggle.window="toggleSidebar()"
         class="contents"
